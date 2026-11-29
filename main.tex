@@ -1,0 +1,653 @@
+%to have line numbers
+%\RequirePackage{lineno} 
+\documentclass[11pt, letterpaper]{article}
+\usepackage[margin=.1cm,font=small,labelfont=bf]{caption}[2007/03/09]
+%\usepackage{endnotes}
+%\let\footnote=\endnote
+\usepackage{pdfpages}
+\usepackage{setspace}
+\usepackage{longtable}                        
+\usepackage{anysize}                          
+\usepackage{natbib}                           
+%\bibpunct{(}{)}{,}{a}{,}{,}                   
+\bibpunct{(}{)}{,}{a}{}{,}                   
+\usepackage{amsmath}
+\usepackage{graphicx} %draft is a way to exclude figures                
+\usepackage{epstopdf}
+\usepackage{hyperref}                             % For creating hyperlinks in cross references
+\hypersetup{pdfborder={0 0 0.4}} %have nice light boxes on refs
+
+% \usepackage[margins]{trackchanges}
+
+% \note[editor]{The note}
+% \annote[editor]{Text to annotate}{The note}
+%    \add[editor]{Text to add}
+% \remove[editor]{Text to remove}
+% \change[editor]{Text to remove}{Text to add}
+
+%TODO make it more standard before submission: \marginsize{2cm}{2cm}{1cm}{1cm}
+\marginsize{2cm}{2cm}{1.5cm}{1.5cm}%{left}{right}{top}{bottom}   
+					          % Helps LaTeX put figures where YOU want
+ \renewcommand{\topfraction}{1}	                  % 90% of page top can be a float
+ \renewcommand{\bottomfraction}{1}	          % 90% of page bottom can be a float
+ \renewcommand{\textfraction}{0.0}	          % only 10% of page must to be text
+
+ \usepackage{float}                               %latex will not complain to include float after float
+
+\usepackage[table]{xcolor}                        %for table shading
+\definecolor{gray90}{gray}{0.90}
+\definecolor{orange}{RGB}{255,128,0}
+
+\usepackage{array}                                 %for table spacing
+\renewcommand\arraystretch{.9}                    %for spacing of arrays like tabular
+\usepackage{lscape} % for horizontal tables 
+
+%-------------------- my commands -----------------------------------------
+\newenvironment{ig}[1]{
+\begin{center}
+ %\includegraphics[height=5.0in]{#1} 
+ \includegraphics[height=3.3in]{#1} 
+\end{center}}
+
+ \newcommand{\cc}[1]{
+\hspace{-.13in}$\bullet$\marginpar{\begin{spacing}{.6}\begin{footnotesize}\color{blue}{#1}\end{footnotesize}\end{spacing}}
+\hspace{-.13in} }
+
+\newcommand{\keywords}[1]{%
+  \par\vspace{0.5cm}
+  {\noindent\textbf{Keywords:} #1\par}
+  \vspace{0.3cm}
+}
+
+%-------------------- END my commands -----------------------------------------
+
+
+
+%-------------------- extra options -----------------------------------------
+
+%%%%%%%%%%%%%
+% footnotes %
+%%%%%%%%%%%%%
+
+%\long\def\symbolfootnote[#1]#2{\begingroup% %these can be used to make footnote  nonnumeric asterick, dagger etc
+%\def\thefootnote{\fnsymbol{footnote}}\footnote[#1]{#2}\endgroup}	%see: http://help-csli.stanford.edu/tex/latex-footnotes.shtml
+
+%%%%%%%%%%%
+% spacing %
+%%%%%%%%%%%
+
+% \abovecaptionskip: space above caption
+% \belowcaptionskip: space below caption
+%\oddsidemargin 0cm
+%\evensidemargin 0cm
+
+%%%%%%%%%
+% style %
+%%%%%%%%%
+
+%\pagestyle{myheadings}         % Option to put page headers
+                               % Needed \documentclass[a4paper,twoside]{article}
+%\markboth{{\small\it Politics and Life Satisfaction }}
+%{{\small\it Adam Okulicz-Kozaryn} }
+
+%\headsep 1.5cm
+% \pagestyle{empty}			% no page numbers
+% \parindent  15.mm			% indent paragraph by this much
+% \parskip     2.mm			% space between paragraphs
+% \mathindent 20.mm			% indent math equations by this much
+
+%%%%%%%%%%%%%%%%%%
+% extra packages %
+%%%%%%%%%%%%%%%%%%
+
+\usepackage{datetime}
+
+
+\usepackage[latin1]{inputenc}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,backgrounds}
+
+
+%\usepackage{color}					% For creating coloured text and background
+%\usepackage{float}
+\usepackage{subfig}                                     % for combined figures
+
+\renewcommand{\ss}[1]{{\colorbox{blue}{\bf \color{white}{#1}}}}
+\newcommand{\ee}[1]{\endnote{\vspace{-.10in}\begin{spacing}{1.0}{\normalsize #1}\end{spacing}\vspace{.20in}}}
+\newcommand{\emd}[1]{\ExecuteMetaData[/tmp/tex]{#1}} % grab numbers  from stata
+
+%TODO before submitting comment this out to get 'regular fornt'
+% \usepackage{sectsty}
+% \allsectionsfont{\normalfont\sffamily}
+% \usepackage{sectsty}
+% \allsectionsfont{\normalfont\sffamily}
+% \renewcommand\familydefault{\sfdefault}
+
+%\Usepackage[margins]{trackchanges}
+\usepackage{rotating}
+\usepackage{catchfilebetweentags}
+
+\usepackage{abstract}
+\renewcommand{\abstractname}{}    % clear the title
+\renewcommand{\absnamepos}{empty} % originally center
+
+\date{{}\today \hspace{.2in}\xxivtime}
+\title{Life Satisfaction and Eudaimonia are Higher in Rural Adolescents}
+\author{
+% Adam Okulicz-Kozaryn\thanks{EMAIL: adam.okulicz.kozaryn@gmail.com
+%   \hfill I thank XXX.  All mistakes are mine.} \\
+% {\small Rutgers - Camden  % and Vistula University
+% }
+}
+
+\begin{document}
+
+
+ 
+
+\bibliographystyle{ecta}
+\maketitle
+
+
+\begin{abstract}
+    
+    
+    We examine the urban-rural gradient in life satisfaction for adolescents, the first study to do so. It is also the first study to examine the urban-rural gradient in eudaimonia (meaning in life) for any age-group. Using the 2018 Programme for International Student Assessment (PISA) dataset of about half a million adolescents, we find clear urban-rural gradients in both life satisfaction and eudaimonia. The negative effect of living in a large city ($>$ 1 million population) relative to a rural area is approximately -0.5 (i.e. half a step) on a 0-10 life satisfaction scale; for some countries the effect is close to a full step. For eudaimonia, the negative effect of living in a large city relative to a rural area is approximately one-eighth of a standard deviation. By studying adolescents, we mitigate self-sorting issues that are present in studies for adults since adolescents, in general, do not move by choice. We address another potential source of sorting (due to parental location choices) by controlling for factors that have been shown to affect adult wellbeing (e.g. material wealth) and to affect the urban-rural gradient for adults (especially education). Even with these controls, the negative urban-rural gradients for life satisfaction and eudaimonia hold for adolescents. Consistent with theorised mechanisms, the gradient is magnified for females while also being present for males.
+
+\end{abstract}    
+    
+\keywords{Life satisfaction; Eudaimonia, Urban-rural gradient, Urban paradox, Programme for International Student Assessment (PISA)}
+\noindent\textbf{JEL codes:} I31, R13
+
+
+\newpage
+
+
+\begin{spacing}{1.9} %TODO MAYBE before submission can make it like 2.0
+\rowcolors{1}{white}{gray90}
+
+\noindent 
+\section{Introduction}
+When asking a parent what they want most for their children, many may respond, ``I want them to be happy.''
+Parents typically wish that their children will find fulfillment and happiness in life,
+and many worry about their children's mental health and wellbeing. 
+A recent survey from the Pew Research Center found that 40\% of parents were extremely, 
+or very worried, about their children struggling with anxiety or depression \citep{pew}. 
+Mental health issues among adolescents are on the rise, with rates of depression and
+anxiety among teenagers increasing at a faster rate than in adults \citep{cdc}. 
+The COVID pandemic  played a role in this trend, but there are many other factors that can
+affect a teen's mental health such as interaction with friends, isolation,
+school environment and parent's relationship \citep{twenge12,twenge14,twenge15,twengeATL17sep}. 
+
+We explore how the place in which adolescents live is related to their
+well-being and sense of happiness. Although happiness may not be the sole goal
+for adults, happiness is what most parents want for their children, and what many young people desire \citep{humphrey2023}. 
+Furthermore, wellbeing in childhood is positively related to the child's future adult
+wellbeing, even after controlling for family and other influences \citep{de2012estimating}. 
+ 
+To achieve greater happiness, should adolescents experience more urbanity or more rurality? 
+Findings should be of interest to policymakers, schools, and parents. 
+Adults tend to be less happy in cities across the world, 
+except in the poorest regions such as Sub-Saharan Africa and parts of Latin
+America \citep{aok21,valente2016}\footnote{Effects may differ according to gender; for instance, \citet{knight2010rural}
+find that men report lower happiness than women in rural China.}, but we know little about how living
+in an urban versus rural area can affect the wellbeing of adolescents \citep{marquez24},
+with evidence especially missing about eudaimonia (self-assessed meaning in life).  
+
+To address these issues,  we conduct quantitative analyses that explore how
+urbanicity can affect adolescents'  wellbeing (both life satisfaction and
+eudaimonia). The paper is structured as follows: we start by exploring the
+literature on child and adolescent wellbeing. Next, we examine the theory and
+mechanisms driving urban versus rural happiness. Our data and
+empirical analysis follows and we conclude with a discussion of results and
+implications for policy and practice.
+
+\section{Child and Adolescent Wellbeing Literature}
+
+According to Bronfenbrenner's bioecological systems model
+\citep{bronfenbrenner2007}, children's and adolescents' wellbeing is affected by
+their surroundings at different scales. Most immediately, their wellbeing is
+affected by their parents' wellbeing, which may reflect the parents' mental
+states. At a broader scale, the child's wellbeing may be affected by their living
+environment including the immediate neighborhood and where they live on an urban-rural spectrum. 
+For instance, in developing countries, overcrowding and environmental pollution are massive 
+urban problems made worse by undernutrition and infections, particularly respiratory and diarrhoeal
+diseases. In developed societies there are other urban problems, e.g., violence, drug abuse and
+``lifestyle'' diseases including obesity \citep{gracey2002child}.
+At each scale, effects may be gender-specific, especially for adolescents. For
+instance, \citet{nolen2016} find that depression is more common amongst female
+adolescents than amongst males of the same age.
+
+The relationship of parents' wellbeing with child and adolescent wellbeing has
+been examined across diverse settings with  conflicting
+results. \citet{powdthavee2008}, using British longitudinal data (BHPS), find that the
+father's mental distress predicts subsequent life satisfaction both of
+adolescent boys and girls, while mother's mental distress predicts subsequent
+life satisfaction of adolescent girls but not of boys. Analyses using the same
+BHPS data source  indicate a positive relationship between parent and child
+life satisfaction \citep{clair2012relationship} with a long-term
+(20 year) impact of the mother's mental health on the subsequent subjective
+wellbeing of their children \citep{layard2014,clark2019}. Results using (mainly urban) US data
+ reveal that higher parental wellbeing spills over to positive subjective
+wellbeing for adolescents \citep{coles2022,park2024}.
+ \citet{bryant2018} find in Australia that children of refugee parents with PTSD
+have greater emotional problems than children of refugees who do not suffer from
+PTSD. However, \citet{bedin2014dyadic}  find that such spillover effects are small in
+their study of parent-adolescent dyads in Brazil. Similarly,
+\citet{casas2008does, casas2012testing}  find only a very weak relationship between parents' and their
+adolescents' wellbeing, especially for their male offspring. 
+
+\citet{borga2022} find a strong correlation
+between parent and child wellbeing when using longitudinal data from Ethiopia,
+India, Peru and Vietnam. Their analysis, however,  attributes this correlation to the impact 
+of the shared environment, rather than being due to specific parental attributes. When 
+splitting the analysis between rural and urban samples, the study finds that mother's 
+health is correlated with child subjective wellbeing in rural areas but not in urban 
+areas. Few other studies have examined child wellbeing in urban relative to rural or 
+remote areas. Some studies find that child and adolescent wellbeing is lower in rural or remote areas
+than in urban areas (e.g.\citet{levin2014} and \citet{parkes2016} for Scotland). For Turkey,
+\citet{yeresyan2014} find lower wellbeing of adolescents in rural than in urban areas but 
+find no such relationship for adolescents in Germany. The effects on wellbeing of living 
+in a rural versus urban area may differ by gender. \citet{powdthavee2008} discuss the 
+possibility that adolescents' need for friends and other close relationships may be 
+greater for females than for males. They do not test whether this explanation may lead 
+to gendered outcomes in urban versus rural locations; however, if their hypothesis is 
+correct then the urban-rural gradient may differ by gender; subsequently, we test for such an effect.
+
+The nature of the surrounding environment may also impact wellbeing. Within the US, 
+\citet{fava2022} find that a better neighborhood perception by the mother when the 
+child is 3 years old is associated with higher child wellbeing when the child is 9 years old.
+Using data from urban Catalonia, \citet{oriol2023} find that the degree of optimism of an 
+adolescent (and a child) is positively related to their subsequent cognitive and affective wellbeing. 
+If optimism is determined in part by the surrounding community, and not just by personal
+and parental characteristics, then the nature of the community that one lives in may  be
+influential for adolescent and child wellbeing. 
+Using a related dataset to ours, \citet{marquez24} find that adolescent life satisfaction is positively
+related to family wealth and is decreasing in the size of
+settlement. However, their focus is principally on global trends in adolescent wellbeing.  
+They use 2022 OECD PISA (Programme for
+International Student Assessment) data with regression results
+presented for respondents from 43 countries.
+While the study controls for country GNI per capita, it does
+not include country fixed effects to control for other factors (e.g., national cultural differences).
+Furthermore, the use of 2022 data leaves open the possibility that the results are 
+affected by the differential impact of COVID and related policy responses across settlement types.
+Our study, which uses 2018 PISA data deliberately pre-dates these COVID effects. Unlike \citet{marquez24}, 
+we examine the relationship of settlement size both to life satisfaction and to eudaimonia,
+and we test if effects differ between males and females. 
+
+For US adults,  \citet{aok11a} confirmed a gradient in subjective wellbeing that rises from 
+its lowest levels in the large cities to its highest levels in the rural periphery, 
+the so called ``urban-rural happiness gradient.'' In our own testing, while we cannot control for
+parents' wellbeing, we do control for material wellbeing of the family, which is
+a major determinant of adult subjective wellbeing \citep{clark2018}. Controlling for
+this factor (and others) we test whether an urban-rural gradient is present for adolescents,
+measured by both life satisfaction and eudaimonia. 
+
+
+
+
+\section{Theory and Mechanisms of Urban Unhappiness}
+
+ Genes determine about half of subjective wellbeing
+ \citep{schnittker08,lykken96t,brooksGenetic}.
+ Humans have not evolved for dense city life: for over 95\% of our evolutionary history there
+ were no cities; hunters and gatherers lived in bands of 50-80 people \citep{maryanski92}.
+ Humans who learned how to live in harmony with nature are more likely to survive and thrive \citep{pretty12,yamamoto16}. 
+
+Concurrently, a defining feature of cities is heterogeneity or diversity \citep{wirth38}, which  produces
+ mistrust, uneasiness, conflict, and misanthropy
+ \citep{milgram70,thrift05,amin06,aok22}.\footnote{Conversely, a city may have community: for example,
+a neighborhood village, that can simulate a more natural habitat for humans \citep{fischer95,fischer75,jacobs93}.}
+Ingroup preference or homophily (love of the same) theory explains this process: 
+humans have a preference for other humans who they perceive to be ``like them'' 
+\citep{mcpherson01,tajfel82,tajfel71,smelser99,putnam07,christakis09f}, and dislike outgroups or dissimilar persons.
+Accordingly, living in a densely populated heterogeneous place can contribute to unhappiness.
+
+
+Livability theory \citep{veenhoven95,veenhoven14b,veenhoven00b} posits that humans, just like other animals,
+have needs (such as those represented by Maslow's Hierarchy of Needs \citep{maslow87}), 
+and if those needs are satisfied, then conditions are livable, and happiness follows. 
+However, it is unclear what livability theory predicts in regards to urbanism. 
+Some aspects of city life may improve livability. Cities have multiple benefits  
+\citep{meyer13,florida08,glaeser11,osullivan09}, notably jobs and amenities that improve livability and
+happiness. \citet{morrison2024resolving}  finds that these amenities chiefly
+benefit more educated residents who do not suffer the same urban-rural gradient
+in wellbeing as do less educated city dwellers. But cities also  have multiple problems 
+such as congestion and higher rates of crime
+\citep{bettencourt10b, bettencourt13, bettencourt07, bettencourt10, meyer13,aokCityBook15,aok21}.
+These problems may be  exacerbated among children and adolescents, who are
+more vulnerable than adults. For example, urban crime (and bullying) is arguably
+more of an issue for adolescents than for adults
+who may be better able to insulate themselves from it and cope with it. Indeed,  
+adults have better coping mechanisms than adolescents since coping increases with age \citep{leipold2019coping}. 
+
+A century ago, \cite{simmel03} theorized that urbanism has a negative effect on human brains and neural processing.
+Most recently, this finding was confirmed by neuroscience---
+even growing up in a city has lasting negative effects later in life \citep{lederbogen11}. Furthermore, the Multiple Discrepancies Theory
+\citep{michalos85,michalos14c} states that happiness is relative and a result of
+multiple comparisons. Visual and social comparisons are more likely in urban
+areas as there are more people and more stimuli. There is some evidence that
+humans tend to make upwards comparisons \citep{frey02s} thus ending up feeling
+relatively deprived \citep[e.g.,][]{luttmer05,frank12}. Adolescents, like
+adults, are likely to want to keep up with the ``Joneses'' \citep{frank12}. 
+ 
+There are other mechanisms that can impact adolescents' happiness in cities. 
+The denser the city, the less nature there is 
+\citep{aokCityBook15} and nature is key for human flourishing \citep{pretty12}. 
+Cities tend to be amongst the most polluted places on Earth
+\citep{meyer13} which can reduce happiness 
+\citep{signoretta19,weinhold12,rehdanz08,welsch05,york03}. 
+Materialism and consumerism (and unethical behavior) are also concentrated in cities
+\citep[e.g.,][]{aok-sizeFetish17,okulicz2022materialism,morris21,wirth38} and
+ are likely to result in unhappiness particularly when focused on purchasing
+ material goods and not experiences,  at the cost of human needs such as social connection
+ \citep[e.g.,][]{frank12,leonard10,vanboven05,burroughs02,dumludag21}.
+  
+\citet{morrison2024resolving} proposes that the urban unhappiness  paradox can be resolved by 
+considering the skill levels of workers living in cities. He highlights two
+specific mechanisms: 1) education boosts social engagement and 2) cities promote
+social interaction. It is a compelling argument as low education and its social 
+consequences can  be one mechanism driving urban unhappiness. It is therefore 
+important in our work to control for parents' education in case their consequently 
+lower wellbeing in an urban context feeds through to their children's wellbeing.
+ 
+Studying urban versus rural happiness among  adolescents has an advantage over adults. 
+Some have argued that there may be self sorting of unhappy adults into cities. 
+For instance, ``Veenhoven (1994) argues that cities attract those already
+dissatisfied with their life in rural areas, and hence there could
+be an excess of unhappy/unsatisfied people in cities. For him, cities do not
+make unhappy people but attract them''\citep[cited in][]{ebshoy24}. The issue of
+reverse causality is mitigated when focusing on children and adolescents
+because, unlike adults, they do not self-sort or move into areas by choice. 
+ While their parents may self-sort by location, the literature on
+ intergenerational transmission of life satisfaction surveyed above
+ \citep[e.g.,][]{bedin2014dyadic,casas2008does, casas2012testing}
+suggests that these effects are weak or inconsistent. Furthermore, we are not aware
+of any study that finds intergenerational transmission of eudaimonia.
+
+Previous research has partially explored the issue of how childhood location affects
+subsequent adult wellbeing by using the US GSS survey item, ``Which of the categories
+on this card comes closest to the type of place you were living in when you were 16 years old?''
+\citep{aok20}. Growing up in urban areas had a lasting negative effect on happiness 
+among US adults later in life \citep{aok20}. We build on this body of research by asking actual
+adolescents (15 years old) about their wellbeing and place of residence (instead
+of asking adults to recall their adolescence). Furthermore, we expand the research scope
+by: examining both life satisfaction and eudaimonia, including adolescents  over a wide range of countries rather than just the United States, and examining
+effects separately for females and males.
+
+
+\section{Data}
+
+We use the 2018 PISA data from \url{oecd.org/pisa/data/2018database}. 
+Respondents are mostly 15 year olds with a few 16 year olds.
+The data set includes $>0.5m$\footnote{Henceforth 'm' denotes 'million' and 'k' denotes 'thousand'.}
+observations across 80 countries and has a wellbeing module with several subjective wellbeing items. 
+
+Urbanicity is recorded in school questionnaires administered to school
+principals (i.e., an objective urbanicity measure)\footnote{Urbanicity of school and residence are likely to be highly correlated, but are not necessarily identical. Some children who live in smaller areas may attend school in a larger place.} with the question: ``Which of the following definitions best describes the community in which your school is located?''
+\begin{itemize}
+\item A village, hamlet or rural area (fewer than 3,000 people)
+\item A small town (3,000 to about 15 000 people)
+\item A town (15,000 to about 100,000 people)
+\item A city (100,000 to about 1,000,000 people)
+\item A large city (with over 1,000,000 people). 
+\end{itemize}
+
+The top bin (large city $>1m$) provides an important advantage over the widely
+used World Values Survey, where the top urbanicity cutoff is 0.5m
+\citep{deb23,ebshoy24}. Urbanicity is missing for only 5.5 percent of observations. 
+
+PISA uses the 0-10 life satisfaction measure: ``Overall, how satisfied are you with
+your life as a whole these days?''
+This measure is similar to the Cantril ladder which has been shown to be a valid tool for
+measuring the subjective wellbeing of 15 year-olds \citep{levin2014reliability}.
+ %
+The life satisfaction measure is missing for several countries, thus the sample size is 
+reduced from 80 to 72 countries (listed in the Supplementary Materials). 
+
+The dataset also contains a rarely measured eudaimonic wellbeing variable \citep[see][]{proctor16}. 
+PISA defines meaning in life as the extent to which 15-year-olds comprehend, make sense of,
+or find significance in their lives \citep{pisa18}. PISA 2018 asked students whether they 
+agreed or disagreed (``strongly disagree,'' ``disagree,'' ``agree,'' ``strongly agree'') with the following
+statements: ``My life has clear meaning or purpose;'' ``I have discovered a
+satisfactory meaning in life;'' and ``I have a clear sense of what gives meaning
+to my life.'' These statements were combined to create a standardized index
+(mean=0, standard deviation=1) of meaning in life (eudaimonic wellbeing). 
+Testing the relationship of this aspect of wellbeing to urbanicity sets our study apart from others
+(even for adults) which concentrate on the urban-rural gradient for life satisfaction and/or happiness.
+
+Basic controls in our models are gender and a standardized index of child family wealth;
+age, education, and marital status vary little across the sample so are omitted. In addition, we control
+for mother's education. Most work on children and adolescents finds that
+mother's education is more important for children' health outcomes than father's
+education \citep{nepal2018matters} and information for mothers is less likely to
+be missing from surveys than is fathers' information. Given the findings of \citet{morrison2024resolving},
+controlling for mother's education helps to control for the influence of parental
+wellbeing that may be correlated with parental selection into cities versus smaller settlements.
+
+We also control for internet use on weekdays and weekends, and for the uses of
+internet outside of school (for  social media use and ``for fun''). This control 
+is  important as  social media can impact happiness among the youth
+\citep{twengeATL17sep,twenge14}, and could potentially be correlated with
+urbanicity.  Another control variable that we include is a proxy for the child's
+academic skills, using a measure that asks the respondent about how difficult
+they found PISA's tests (for mathematics, science and language). This variable
+is included to test whether the rural-urban gradient is related to the child's
+academic skills in a comparable way to that which  may occur for adults. 
+The variables and controls used in our analyses are defined fully in the Supplementary 
+Materials (together with plots of their distributions).
+
+Our three key variables are life satisfaction, eudaimonia and rural-urban (ie. place size). 
+Figure 1 presents the distributions for each of these variables together with the 
+distribution for Family wealth, a key control variable. They show mostly high ($\geq 7$)
+life satisfaction and a left-skewed distribution for eudaimonia. Over half the sample
+lives in mid-sized places (15k-1m) though we have good sample sizes ($>$50k) in each of the five
+population categories. Family wealth is also left-skewed. Figure 2 graphs mean life satisfaction 
+and mean eudaimonia for each of the rural-urban categories; the raw data indicates a pronounced 
+urban-rural gradient for both wellbeing measures.
+
+
+% FIGURE 1 %
+\begin{figure}[H] 
+
+    \centering
+    \subfloat{\includegraphics[width=16cm]{pdfs/Fig1.pdf}}
+    
+    \caption{Distribution of key variables}
+    \label{Fig1}
+\end{figure}
+
+% FIGURE 2 %
+\begin{figure}[H] 
+    \centering
+  
+    \subfloat{\includegraphics[width=16cm]{pdfs/Fig2.pdf}}
+      \caption{Distribution of life satisfaction and eudaimonia by place size}   
+\label{Fig2} \end{figure}
+
+
+There are data limitations. There are no measures of siblings
+and grandparents, nor is there a comprehensive health variable---existing ones are
+missing for the vast majority of respondents. Health is of course a key
+happiness predictor, but arguably less important for adolescents as they are
+healthier than adults, and since age is constant, we expect there is much less variability in
+health for this age-group than for adults. These limitations aside, we  note
+that  PISA is a particularly rich data source  for urban and wellbeing researchers. 
+
+\section{Results}
+\subsection{Life Satisfaction}
+
+The OLS regressions\footnote{Table \ref{Pisa1}
+presents results from OLS regressions with robust standard errors, treating the 11-step variable as cardinal. 
+As in \citep{carbonell04} ordered logit results give very similar marginal effects. 
+We have also run a generalized ordered logit specification in which we relax the parallel 
+trends assumption for rural-urban. The gradient is observed to hold for all steps of life 
+satisfaction; the coefficient on large cities ($>$1m) has p$<$0.001 for every step (see Supplementary Materials).}
+of life satisfaction on urbanicity are shown in Table \ref{Pisa1}.
+We begin with no added controls in model (1), then successively add controls through to model (4) 
+which is the first to include country fixed effects. This specification is split into separate regressions 
+for females (4f) and males (4m) to examine whether the relationship between urbanicity and life satisfaction 
+is consistent across genders. Models (5) - (7) add extra controls to test robustness of the results of model (4).
+   
+Columns (1)-(3) show a big difference in life satisfaction between adolescents in the largest cities ($>$1m) and smaller areas, 
+consistent with previous research on adults \citep{aok-ls_fisher16}. Unlike adults,
+there is also a large gap between those who reside in places with less than 3k
+(the reference category) and places with 3-15k people.  
+Model (2) provides support for the common finding that life satisfaction is positively associated with wealth, 
+while model (3) indicates that, unlike adults, female adolescents have lower life satisfaction that males. 
+Model (3) includes a control for mother's education both to control for its
+ direct effect on adolescent wellbeing and to control for the
+ possibility that a happier, more educated parent chooses to locate in a
+ particular settlement type. The estimated effects of urbanicity on
+ adolescent wellbeing are hardly changed by the addition of the female and mother's education variables. 
+
+
+Column (4) adds country fixed effects. Their inclusion diminishes the slope of the 
+gradient but nevertheless leaves a material gradient in place, with a half-step difference
+in adolescents' life satisfaction between rural and (large) urban places. 
+
+In models (4f) and (4m), we split the analyses by gender and find that the negative effect
+of urbanicity on life satisfaction is greater for females.
+
+Model (5) adds ``difficult test,'' a student's perception of test difficulty to
+proxy academic skill. As with the inclusion of mother's education, this variable
+is included to test the hypothesis that education can help explain
+the urban-rural wellbeing gradient, but if anything, the urban-rural
+happiness gradient becomes stronger.
+
+
+Model (6)  adds the four internet usage variables  (noting that this addition cuts the
+sample size by about 200k due to non-response), and the results remain comparable.\footnote{
+In our dataset, internet use has very low correlation with urbanicity.}
+
+We investigate whether it may be that children in smaller places do not need as
+much material wealth to be happy because they have other non-costly options for
+entertainment. We test this possibility in Model (7) by interacting the family wealth variable with the
+urban/rural categories to see if the effect of material wealth on life
+satisfaction differs according to place (hypothesizing a smaller effect of
+family wealth in smaller places). Model (7) shows no consistent interaction effect. 
+Across all our specifications the effect of urbanicity is about -0.5 on the 0-10 life 
+satisfaction scale (approximately 20\% of the standard deviation). This effect is similar 
+to the effect on life satisfaction for adults when becoming unemployed \citep{clark2008lags} 
+which is one of the largest effects found in the literature for the determinants of subjective wellbeing. 
+
+\rowcolors{}{}{}
+\input{Tables/Pisa1}
+\rowcolors{1}{white}{gray90}
+
+We have run the full model, (4), for each country separately, with results
+presented in the Supplementary Materials. Adolescents are less happy
+in cities ($>1m$) than in rural areas ($<3k$) in most of the 72 countries; urbanites are happier than
+ruralites only in Indonesia and Lebanon. The largest negative effect sizes, about -1, are in: 
+the United Arab Emirates (ARE), Costa Rica (CRI), Russia (RUS), and Ukraine (UKR). 
+Future research could concentrate on the extremes and investigate whether there are 
+systematic factors that yield these large results. 
+
+
+
+\subsection{Eudaimonia}
+
+We turn to eudaimonia, a more rarely studied type of subjective wellbeing. 
+This  measurement taps into a person's sense of finding meaning in life. 
+
+The OLS results\footnote{Eudaimonia is measured as a continuous variable 
+so we do not estimate ordered logit or generalized ordered logit specifications.}
+in Table \ref{Pisa2} indicate an urban penalty of about 0.1-0.15 of a standard 
+deviation in the largest cities ($>1m$). The patterns observed are similar to those for life
+satisfaction: there is a significant large drop in eudaimonia from rural places to those of
+a population of at least 3-15k in models (1)-(3), which continues to hold (albeit with smaller magnitude) when controlling for country dummies in (4). There is a clear gradient for both
+females and males --- models (4f) and (4m) --- 
+though females lose about twice the index points for eudaimonia
+than do males as urbanicity levels increase. 
+Controlling for academic skill and internet use in models (5) and (6) does not substantially 
+change  the urbanicity coefficients. We do not have strong priors regarding the effect of
+family wealth on eudaimonia, but include the interaction results in column (7) for consistency
+with those for life satisfaction. The interaction effects are highly significant. As shown in 
+the margins plot in the Supplementary Materials, adolescents in richer families reap additional enhancement
+of eudaimonia in more rural areas, a result worthy of further investigation.
+
+
+\rowcolors{}{}{}
+\input{Tables/Pisa2}
+
+Country-specific results for eudaimonia are presented in the Supplementary Materials. The urban 
+eudaimonia penalty in larger cities is a little less consistent across countries than for the 
+urban life satisfaction penalty. Nevertheless, the number of countries with a significant large
+city ($>$1m) penalty for eudaimonia outweighs those with a significant large city premium by 
+over 4:1. The weight of evidence is even clearer for second tier cities (100k-1m) where the number 
+of countries with a significant penalty outweighs those with a significant premium by over 10:1.
+  
+
+\section{Conclusion and Discussion}
+
+The subjective wellbeing literature is mainly focused on studying adults, with fewer studies
+focusing on children or adolescents. \citet{huebner2004research} offers some general observations
+on life satisfaction in adolescents, and  others show that high life satisfaction in adolescents
+is related to multiple beneficial outcomes \citep{proctor2010very,suldo2006extremely}.
+A growing number of wellbeing studies use the PISA dataset 
+\citep[][]{tang2019immigration,rudolf2020life,chung2021exploring,pan2023using,marquez24}, 
+yet there is no study focusing on urbanicity and how it affects the wellbeing of adolescents. 
+
+Our results provide  evidence that urban life is related to lower subjective
+wellbeing of adolescents, measured both as life satisfaction and
+eudaimonia. Although causality cannot be determined since this is an
+observational study, these findings provide  support for previous research
+involving adults especially given the lack of choice that teens have in deciding where to
+live. Our results suggest that there is something about city life, particularly
+in the largest cities,  that negatively impacts wellbeing. Urban unhappiness for
+adolescents is not due to any choice that they make about moving to cities,
+rather it seems that cities themselves, and their natural characteristics and
+problems (e.g., high density, high crime rate, high cost of living, too much
+stimuli and/or pollution)  affect adolescents' wellbeing.
+ 
+Rural places arguably provide more fertile ground for
+spontaneity and freedom for young people: in rural areas children can venture outside
+without onerous rules and restrictions. Our finding that female adolescents experience 
+a greater urban penalty than males may reflect greater concern with crime and/or greater 
+negative effects of inter-personal comparisons for females in an urban
+relative to a more rural setting.
+
+One explanation as to why rural children may be happier is that their parents are
+happier and this flows through to their offspring (a selection
+effect). However, we control for determinants of parental wellbeing (and its possible
+interaction with urbanicity) through the inclusion of mother's education and
+family wealth. We note also that research cited earlier indicates that the link
+between parent and child wellbeing may be quite weak. Furthermore, our results 
+show a large gap in adolescent wellbeing between rural places ($<$3k people) and places with 3-15k people.
+ In contrast, the literature does not indicate any such gap for adults. Hence,
+selection on adult wellbeing does not appear to explain the adolescent wellbeing gradient for
+urbanicity. In addition, the urban-rural gradient is accentuated once we control for the child's 
+academic skills (and in additional unreported results we find no interaction effect of those skills with city size).
+
+One limitation is that although we would like to take into account possible grandparent and sibling effects, 
+we do not have such measures in the 2018 PISA dataset. In cities, many live with their nuclear family,
+away from relatives, often with both parents working, so urban parents may spend less time with their 
+children than those in rural areas. In smaller places, care-giving may be more commonly conducted by parents, 
+grandparents or other extended relatives, contributing to wellbing of children and adolescents. Indeed, 
+proximity to family may be one mechanism through  which urbanicity affects the wellbeing gradient.  
+Future research could control for the number of siblings especially given that people in smaller 
+places and rural areas tend to have more children than people living in mega-cities \citep{lerch2019regional}. 
+
+These findings should be of interest to policymakers, schools, and particularly to parents.
+Most parents want their children to be happy and these results suggest that where they choose 
+to settle to start a family matters. Cities arose to cater for the needs of adults---to work, 
+produce, and consume. Much of  the production-related built environment such as factories and 
+offices is irrelevant for children and adolescents.  So too is much of the consumption-related built 
+environment  such as nightclubs, higher education, most healthcare and many stores. 
+
+Research on urbanicity and subjective well-being is crucial as it sparks
+conversations about how to lead a happier life. It also empowers individuals to
+make life-altering decisions, such as choosing where to live and raise a
+family. At the same time, for income-generation reasons, advocating for living
+in smaller areas is  problematic. Thus, we are not suggesting that young
+families should flock to rural areas. We are simply highlighting what is lost 
+and suggesting that urban parents and caregivers may wish to expose their children 
+to more rurality, for instance by organizing activities outside of cities. City 
+planners may wish to include rural elements, such as extensive parks and woods 
+within the city. Through such avenues, urban children can enjoy at least a taste of rural life. 
+
+
+\bibliography{references.bib}
+\end{spacing}
+\end{document}
